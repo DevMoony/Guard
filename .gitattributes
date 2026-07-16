@@ -1,9 +1,12 @@
-# See https://git-scm.com/docs/gitattributes for more about git attribute files.
+#
+# https://help.github.com/articles/dealing-with-line-endings/
+#
+# Linux start script should use lf
+/gradlew        text eol=lf
 
-# Mark the database schema as having been generated.
-db/schema.rb linguist-generated
+# These are Windows script files and should use crlf
+*.bat           text eol=crlf
 
-# Mark any vendored files as having been vendored.
-vendor/* linguist-vendored
-config/credentials/*.yml.enc diff=rails_credentials
-config/credentials.yml.enc diff=rails_credentials
+# Binary files should be left untouched
+*.jar           binary
+

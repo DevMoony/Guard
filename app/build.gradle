@@ -7,29 +7,36 @@
  */
 
 plugins {
-    // Apply the application plugin to add support for building a CLI application in Java.
+    id 'java'
     id 'application'
 }
 
 repositories {
     // Use Maven Central for resolving dependencies.
     mavenCentral()
+    maven {
+        name 'm2-duncte123'
+        url 'https://m2.duncte123.dev/releases'
+    }
 }
 
 dependencies {
     // This dependency is used by the application.
     implementation libs.guava
+
+    implementation 'org.slf4j:slf4j-api:2.0.18'
+    implementation 'ch.qos.logback:logback-classic:1.5.15'
+
+    implementation 'io.github.cdimascio:dotenv-java:3.2.0'
+
+    implementation 'com.zaxxer:HikariCP:5.1.0'
+    implementation 'com.mysql:mysql-connector-j:8.4.0'
+
+    implementation "net.dv8tion:JDA:6.5.0"
+    implementation 'me.duncte123:botCommons:3.2.19'
 }
 
-testing {
-    suites {
-        // Configure the built-in test suite
-        test {
-            // Use JUnit4 test framework
-            useJUnit('4.13.2')
-        }
-    }
-}
+version '1.0'
 
 // Apply a specific Java toolchain to ease working on different environments.
 java {
